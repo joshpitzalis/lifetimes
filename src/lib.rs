@@ -1,4 +1,5 @@
-use axum::{routing::get, Router};
+use axum::{routing::get, Json, Router};
+use serde::Serialize;
 use tower_service::Service;
 use worker::*;
 
@@ -15,6 +16,13 @@ async fn fetch(
     Ok(router().call(req).await?)
 }
 
-pub async fn root() -> &'static str {
-    "Hello Rust!"
+#[derive(Serialize)]
+pub struct Thing {
+    message: String,
+}
+
+pub async fn root() -> Json<Thing> {
+    Json(Thing {
+        message: "Hello Cloudflare".to_string(),
+    })
 }
